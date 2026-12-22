@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Final Touch hero videos</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Three homepage hero video options for The Final Touch.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#04110d;--gold:#dcbf71;--cream:#f4eddc;--soft:#d9d6c6}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--ink);color:var(--cream);font:400 1.0625rem/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center}
+.hero video,.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.still{visibility:hidden}.done .still{visibility:visible}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(4 17 13/.55),transparent 48%);pointer-events:none}
+.copy{position:relative;z-index:1;padding:0 clamp(1.5rem,6vw,6.5rem);max-width:46rem}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.6vw,5.5rem);line-height:1.02;max-width:8.5em}
+.copy p{margin:1.4rem 0 2.2rem;max-width:32ch;color:var(--soft)}
+.cta{display:inline-flex;min-height:48px;align-items:center;padding:0 1.75rem;background:var(--gold);color:#10211b;font-weight:500;border-radius:2px}
+.bar{position:absolute;z-index:5;left:50%;bottom:1.25rem;transform:translateX(-50%);display:flex;gap:.25rem;padding:.3rem;background:rgb(4 17 13/.85);border:1px solid rgb(220 191 113/.3);border-radius:6px}
+button{font:inherit;color:var(--cream);cursor:pointer;min-height:44px;border-radius:4px;background:none;border:0}
+.bar button{padding:0 1rem;font-size:.9375rem;white-space:nowrap}
+.bar button[aria-pressed=true]{background:var(--gold);color:#10211b}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pick{max-width:1240px;margin:auto;padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,4vw,3rem)}
+h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.08}
+.pick>p{margin:1rem 0 2.75rem;max-width:58ch;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2.25rem)}
+.opts article{display:flex;flex-direction:column}
+.opts img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:3px}
+h3{font-size:1.625rem;line-height:1.2;margin:1.2rem 0 .5rem}
+.opts p{color:var(--soft);margin-bottom:1.25rem}
+.opts button{margin-top:auto;align-self:flex-start;padding:0 1.4rem;border:1px solid var(--gold);color:var(--gold);border-radius:2px}
+.opts button:hover{background:var(--gold);color:#10211b}
+.note{border-top:1px solid rgb(220 191 113/.25);margin-top:3.5rem!important;margin-bottom:0!important;padding-top:1.5rem;font-size:.9375rem;max-width:none!important}
+@media(max-width:700px){
+ .hero{align-items:flex-end}.copy{padding-bottom:6.5rem}
+ .hero video,.still{height:72%;object-position:66% 50%}
+ .hero::after{background:linear-gradient(0deg,var(--ink) 28%,transparent 62%)}
+ h1{font-size:2.5rem}.copy p{margin:.8rem 0 1.3rem}
+ .bar button{padding:0 .7rem;font-size:.875rem}
+ .opts{grid-template-columns:minmax(0,1fr);gap:3rem}}
+</style></head><body>
+<section class="hero" id="hero">
+ <video id="film" muted playsinline preload="auto" poster="web/poster-start.jpg" aria-hidden="true"></video>
+ <img class="still" src="web/poster-end.jpg" alt="The Final Touch perfume bottle on emerald velvet in light fog">
+ <div class="copy"><h1>The scent that lingers.</h1><p>Oil-based fragrances for him and her, hand-formulated in Sacramento.</p><span class="cta">Find your scent</span></div>
+ <div class="bar" role="group" aria-label="Video options"><button data-v="pour">A. Pour</button><button data-v="drop">B. Drop</button><button data-v="fill">C. Fill</button><button id="again">Replay</button></div>
+</section>
+<main class="pick">
+ <h2>Which one feels like The Final Touch?</h2>
+ <p>Each video opens on your logo and ends on your bottle. What changes is how the gold gets there. Watch all three, then reply with A, B or C.</p>
+ <div class="opts">
+  <article><img src="web/thumb-a.jpg" alt="Molten gold in The Pour"><h3>A. The Pour</h3><p>Gold pours down into a pool, then rises up into the shape of the bottle.</p><button data-w="pour">Watch A</button></article>
+  <article><img src="web/thumb-b.jpg" alt="A large golden drop in The Drop"><h3>B. The Drop</h3><p>The logo melts into one golden drop, which turns to glass in mid-air and lands as the bottle.</p><button data-w="drop">Watch B</button></article>
+  <article><img src="web/thumb-c.jpg" alt="Gold filling a glass bottle in The Fill"><h3>C. The Fill</h3><p>A thin stream of gold fills an empty glass bottle, then the stopper and label appear.</p><button data-w="fill">Watch C</button></article>
+ </div>
+ <p class="note">These are preview versions. The headline, text and button over the video are placeholders.</p>
+</main>
+<script>{
+const v=document.getElementById('film'),hero=document.getElementById('hero'),tabs=[...document.querySelectorAll('[data-v]')];
+const files={pour:'a',drop:'b',fill:'c'},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play=()=>{hero.classList.remove('done');v.currentTime=0;v.play().catch(e=>{if(e.name!=='AbortError')hero.classList.add('done')})};
+const pick=(k,auto)=>{tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));v.src=`web/${files[k]}.mp4`;
+ if(auto&&calm)hero.classList.add('done');else play();
+ if(!auto)try{history.replaceState(null,'','#'+k)}catch{}};
+v.addEventListener('error',()=>hero.classList.add('done'));
+tabs.forEach(b=>b.onclick=()=>pick(b.dataset.v));
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{hero.scrollIntoView({behavior:calm?'auto':'smooth'});pick(b.dataset.w)});
+document.getElementById('again').onclick=play;
+const h=location.hash.slice(1);pick(files[h]?h:'pour',true);
+}</script></body></html>
